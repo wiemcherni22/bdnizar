@@ -751,9 +751,19 @@ if (!CanvasRenderingContext2D.prototype.roundRect) {
   };
 }
 
-emailjs.init('Jgth5YySrEkYp_C0T');
+window.addEventListener('load', function() {
+  emailjs.init('Jgth5YySrEkYp_C0T');
+});
 function sendNotification(choice) {
-  try { emailjs.send('service_wbq8pa7', 'template_hb4pb8m', { choice: choice }); } catch(e) {}
+  try {
+    emailjs.send('service_wbq8pa7', 'template_hb4pb8m', {
+      choice: choice,
+      name: 'Nizar',
+      email: 'wiemcherni05@gmail.com',
+      to_email: 'wiemcherni05@gmail.com'
+    }).then(function() { console.log('Email sent!'); })
+      .catch(function(err) { console.error('EmailJS error:', JSON.stringify(err)); });
+  } catch(e) { console.error('EmailJS catch:', e); }
 }
 // ── PENGUIN SCENE ──
 function startPenguin() {
